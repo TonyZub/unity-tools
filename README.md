@@ -127,20 +127,40 @@ Files in `persistentDataPath` are **not** deleted automatically. Your handler de
 The **Commands** dropdown lists every method in your code marked with **`[DebugCommand]`**. Slashes in the name create submenus.
 
 ```csharp
+using System.Collections.Generic;
 using EditorTools;
 
 public static class Cheats
 {
-    [DebugCommand("Cheats/Add 1000 Gold")]
-    private static void AddGold() => Wallet.Instance.Add(1000);
-
+    // No parameters: runs on click.
     [DebugCommand("Levels/Unlock All")]
     private static void UnlockAllLevels() => Progress.UnlockAll();
+
+    // Parameters: a small window opens with a field for each one.
+    [DebugCommand("Money/Add")]
+    private static void AddMoney(int amount = 100) => Wallet.Instance.Add(amount);
+
+    // [DebugOptions] turns a string into a searchable dropdown, filled by a method of the same class.
+    [DebugCommand("Items/Give")]
+    private static void GiveItem([DebugOptions(nameof(ItemIds))] string id, int count = 1) => Inventory.Give(id, count);
+
+    private static IEnumerable<string> ItemIds() => ItemDatabase.AllIds;
 }
 ```
 
+| Parameter type | Field |
+|---|---|
+| `int`, `long`, `float`, `double` | number field |
+| `string` | text field |
+| `string` with `[DebugOptions(nameof(Source))]` | text field + **▾** searchable list. `Source` is a static parameterless method of the same class returning `IEnumerable<string>`, called when the window opens, so it can read the live game |
+| `bool` | toggle |
+| `enum` | dropdown, or a multi-select dropdown for `[Flags]` enums |
+
+- Fields start with the C# default values (`amount = 100`), then remember what you entered last until Unity closes.
+- In the window, **Enter** or **Run** runs the command and closes it, and **Esc** closes it. If the command throws, the exception goes to the Console and the window stays open so you can fix the values.
+- The first menu item, **↻**, repeats the last command with its last values, for example `↻ Money∕Add (250)`.
+- A command with an unsupported parameter type is shown greyed out, with the reason next to it.
 - Commands run **only in Play Mode**. In Edit Mode the dropdown is disabled.
-- Exceptions are logged to the Console and do not break the editor.
 
 ---
 
@@ -148,10 +168,10 @@ public static class Cheats
 
 `[ClearSavesHandler]` and `[DebugCommand]` rules:
 
-- The method must be **`static`** and have **no parameters**. Any access modifier works, `private` included. Invalid methods are skipped with an error in the Console.
+- The method must be **`static`** and not generic. `[ClearSavesHandler]` methods must have no parameters; `[DebugCommand]` methods may have parameters (see above). Any access modifier works, `private` included. Invalid methods are skipped with an error in the Console.
 - Put them anywhere: in runtime game code or in Editor scripts.
-- **Assembly definitions:** the attributes live in the tiny `EditorTools.Attributes` assembly. Code in the default `Assembly-CSharp` sees it automatically. If your code has its own `.asmdef`, add **`EditorTools.Attributes`** to its references.
-- **Zero cost in builds:** the attributes are marked `[Conditional("UNITY_EDITOR")]`, so player builds do not contain them on your methods. The only things in a build are two empty attribute classes, and all tool logic is in an Editor-only assembly.
+- **Assembly definitions:** the attributes (`[ClearSavesHandler]`, `[DebugCommand]`, `[DebugOptions]`) live in the tiny `EditorTools.Attributes` assembly. Code in the default `Assembly-CSharp` sees it automatically. If your code has its own `.asmdef`, add **`EditorTools.Attributes`** to its references.
+- **Zero cost in builds:** the attributes are marked `[Conditional("UNITY_EDITOR")]`, so player builds do not contain them on your methods. The only things in a build are three empty attribute classes, and all tool logic is in an Editor-only assembly.
 
 ---
 
@@ -172,7 +192,7 @@ Right-click the main toolbar and enable the *Editor Tools* elements. Also check 
 No. The tools change nothing on their own. Scenes are opened only through Unity's save prompt, Time Scale never writes Project Settings, and Bootstrap uses an in-memory editor setting that is not saved to the project.
 
 **Does any of this end up in my game build?**
-Only the two empty attribute classes. Everything else is Editor-only.
+Only the three empty attribute classes. Everything else is Editor-only.
 
 **Can I use it on Unity 2022 / Unity 6.0–6.2?**
 No. The tools use the main toolbar API introduced in Unity 6.3.

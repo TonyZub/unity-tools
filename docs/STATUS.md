@@ -46,7 +46,7 @@
 ### Milestone 5 — запросы MagicCards (`docs/requests/magiccards.md`), входит в 0.1.0
 
 - [x] 5.1 Bootstrap не ломает PlayMode-тесты (стартовая сцена снимается на время прогона)
-- [ ] 5.2 Debug Commands с параметрами + `[DebugOptions]` + «повторить последнюю»
+- [x] 5.2 Debug Commands с параметрами + `[DebugOptions]` + «повторить последнюю»
 - [x] 5.3 Публичный `SaveCleaner.Clear()` без диалога
 - Отложено: кнопки prev/next сцены, галочки-переключатели (п.4 запроса, «по желанию»)
 
@@ -74,6 +74,8 @@
 8. Bootstrap: добавить 2 сцены в Build Profiles, открыть вторую, включить Bootstrap → Play стартует с первой → Stop возвращает вторую. Выключить → Play с текущей.
 9. Selection History: выделить A, B, C → ← ← → / Alt+Left/Right; удалить B → он пропускается.
 10. Clear Saves → ПКМ → Open Save Folder открывает Explorer.
+11. Debug Commands с параметрами (DevSamples): Coins/Add — окно с 250, Enter → лог, окно закрылось; снова открыть — значение запомнилось. Items/Give — ▾ открывает поиск по 40 предметам, выбор подставляется в поле. Buffs/Apply — все типы полей, Flags-enum. Throw With Parameter — исключение в Console, окно осталось. Unsupported/Teleport — серый с причиной. Первый пункт меню ↻ повторяет последнюю команду.
+12. Bootstrap + PlayMode-тест: включить Bootstrap, запустить любой PlayMode-тест — тест стартует; после прогона Bootstrap снова указывает на свою сцену.
 
 ## Открытые вопросы / риски
 

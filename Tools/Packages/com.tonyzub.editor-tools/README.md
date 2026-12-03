@@ -7,4 +7,4 @@ Quality-of-life tools in the Unity Editor main toolbar: Scene Selector, Selectio
 - Requires Unity 6.3 LTS (6000.3) or newer.
 - Tools not visible? Right-click the main toolbar and enable the *Editor Tools* elements.
 - Settings: Edit → Preferences → Editor Tools.
-- Hook up game code with `[ClearSavesHandler]` and `[DebugCommand("Path/Name")]` on static parameterless methods (`using EditorTools;`). Code in its own asmdef must reference `EditorTools.Attributes`.
+- Hook up game code with `[ClearSavesHandler]` (static, no parameters) and `[DebugCommand("Path/Name")]` (static, parameters allowed, `[DebugOptions]` for string lists), `using EditorTools;`. Code in its own asmdef must reference `EditorTools.Attributes`.

@@ -72,3 +72,13 @@
 - На время PlayMode-прогона Test Runner'а `playModeStartScene` снимается и возвращается после выхода в Edit Mode. Флаг хранится в SessionState, потому что прогон перезагружает домен.
 - Прогон определяется по активной сцене `Assets/InitTestScene<guid>.unity` на `ExitingEditMode`. `ICallbacks.RunStarted` не подходит: в test-framework 1.6 для PlayMode он вызывается уже после входа в Play Mode (`TaskList`: `EnterPlayModeTask` → `PlayModeRunTask`).
 - Плюс: у пакета нет зависимости от test-framework.
+
+## 2026-12-04 — Debug Commands с параметрами (запрос MagicCards)
+
+- Поддерживаемые типы: int, long, float, double, string, bool, enum (`[Flags]` → EnumFlagsField). `[DebugOptions(nameof(Source))]` только для string. Source — static-метод того же класса без параметров, возвращающий `IEnumerable<string>`, вызывается при открытии окна.
+- Окно параметров — utility `EditorWindow` под кнопкой, а не `PopupWindow`. Попапы закрываются при потере фокуса, а `AdvancedDropdown` (поиск по options) забирает фокус. Отклонение от запроса, сделано осознанно.
+- Поле options — TextField + кнопка ▾: значение можно выбрать из списка или ввести руками.
+- Последние значения и последняя команда хранятся в SessionState (`<полное имя метода>.<параметр>`), до закрытия Unity.
+- Команда с неподдерживаемым параметром или сломанным `[DebugOptions]` видна в меню серой, причина написана рядом с ней (у GenericMenu нет tooltips).
+- `SaveCleaner` стал public, у него есть `Clear()` без диалога. Остальное API внутреннее.
+- Отложено (п.4 запроса): кнопки prev/next сцены по Build Profiles и галочки-переключатели.
