@@ -51,6 +51,7 @@
 | Импорт/компиляция в самом Unity, генерация `.meta` | ✅ 2026-12-03, 0 ошибок в Editor.log, meta закоммичены |
 | Edit Mode tests (Test Runner в `Tools/`) | ✅ 2026-12-03, все прошли (запуск владельцем) |
 | Ручная проверка фич в dev-проекте | ✅ 2026-12-03, владелец: «всё работает» (Time Scale вкл. Edit Mode, Scenes, Clear Saves). Полная matrix §8.2 (Domain Reload off, Git URL, player build) не пройдена |
+| Ручная проверка Milestone 4 (Debug Commands, Bootstrap, Selection History + shortcuts, Open Save Folder) | ✅ 2026-12-03, владелец: «всё круто», тесты зелёные |
 | Player build без кода пакета | не проверялось |
 | Установка по Git URL в чистый проект | не проверялось (нужен push) |
 
