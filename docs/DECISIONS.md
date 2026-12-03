@@ -66,3 +66,9 @@
 - Главное руководство — `README.md` в корне репозитория (его видно на GitHub). Английский, как требует AGENTS.md.
 - `README.md` внутри пакета — короткая выжимка со ссылкой на корневой, чтобы тексты не дублировались.
 - Пока нет тега, инструкции по установке используют `#main`. После релиза добавить в README пример с тегом `#v0.1.0`.
+
+## 2026-12-04 — Bootstrap и PlayMode-тесты
+
+- На время PlayMode-прогона Test Runner'а `playModeStartScene` снимается и возвращается после выхода в Edit Mode. Флаг хранится в SessionState, потому что прогон перезагружает домен.
+- Прогон определяется по активной сцене `Assets/InitTestScene<guid>.unity` на `ExitingEditMode`. `ICallbacks.RunStarted` не подходит: в test-framework 1.6 для PlayMode он вызывается уже после входа в Play Mode (`TaskList`: `EnterPlayModeTask` → `PlayModeRunTask`).
+- Плюс: у пакета нет зависимости от test-framework.

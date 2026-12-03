@@ -43,6 +43,13 @@
 - [x] 4.4 Selection History: назад/вперёд по выделению (кнопки + shortcuts)
 - Find References — не делаем, используем Asset Usage Detector (см. DECISIONS)
 
+### Milestone 5 — запросы MagicCards (`docs/requests/magiccards.md`), входит в 0.1.0
+
+- [x] 5.1 Bootstrap не ломает PlayMode-тесты (стартовая сцена снимается на время прогона)
+- [ ] 5.2 Debug Commands с параметрами + `[DebugOptions]` + «повторить последнюю»
+- [ ] 5.3 Публичный `SaveCleaner.Clear()` без диалога
+- Отложено: кнопки prev/next сцены, галочки-переключатели (п.4 запроса, «по желанию»)
+
 ## Проверки
 
 | Проверка | Статус |
