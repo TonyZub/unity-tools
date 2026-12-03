@@ -2,8 +2,14 @@
   "name": "com.tonyzub.editor-tools",
   "version": "0.1.0",
   "displayName": "Editor Tools",
-  "description": "Small quality-of-life improvements for the Unity Editor: time scale slider, scene selector and clear saves button in the main toolbar.",
+  "description": "Quality-of-life tools for the Unity Editor main toolbar: scene selector, selection history, time scale, play from bootstrap, clear saves and debug commands.",
   "unity": "6000.3",
-  "keywords": ["editor", "toolbar", "productivity", "tools"],
+  "license": "MIT",
+  "keywords": [
+    "editor",
+    "toolbar",
+    "productivity",
+    "tools"
+  ],
   "dependencies": {}
 }

@@ -189,4 +189,4 @@ Changes are listed in [CHANGELOG](Tools/Packages/com.tonyzub.editor-tools/CHANGE
 
 ## License
 
-No license has been chosen yet.
+[MIT](LICENSE): free to use, modify and distribute, including in commercial projects.
