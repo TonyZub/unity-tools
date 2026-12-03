@@ -10,7 +10,8 @@ namespace EditorTools.Settings
         public static readonly FeatureToggle TimeScale = new(KeyPrefix + "TimeScale.Enabled", "Show Time Scale");
         public static readonly FeatureToggle SceneSelector = new(KeyPrefix + "SceneSelector.Enabled", "Show Scene Selector");
         public static readonly FeatureToggle ClearSaves = new(KeyPrefix + "ClearSaves.Enabled", "Show Clear Saves");
+        public static readonly FeatureToggle DebugCommands = new(KeyPrefix + "DebugCommands.Enabled", "Show Debug Commands");
 
-        public static readonly FeatureToggle[] All = { TimeScale, SceneSelector, ClearSaves };
+        public static readonly FeatureToggle[] All = { TimeScale, SceneSelector, ClearSaves, DebugCommands };
     }
 }

@@ -7,6 +7,7 @@ Small quality-of-life tools for the Unity Editor main toolbar. All logic is Edit
 | **Scene Selector** | left side | Shows the active scene; opens any scene under `Assets/`, even if it is not in Build Profiles. |
 | **Time Scale** | middle | Slider + value button for `Time.timeScale`. In Edit Mode it sets the speed the next Play Mode starts with. Click the value to reset to 1×, right-click for presets. |
 | **Clear Saves** | right side | Deletes PlayerPrefs and runs your game's own `[ClearSavesHandler]` methods. |
+| **Debug Commands** | right side | Dropdown with your game's `[DebugCommand("Cheats/Add Gold")]` methods, runs them in Play Mode. |
 
 Requires **Unity 6.3 LTS (6000.3)** or newer. Newer versions are expected to work but are verified only after a smoke test.
 
@@ -75,6 +76,22 @@ The attributes live in the tiny `EditorTools.Attributes` assembly. It is referen
 Right-click **Clear Saves** → **Open Save Folder** opens `Application.persistentDataPath`.
 
 Files in `Application.persistentDataPath` are not deleted automatically. Delete them in your handler if your game stores saves there. Handler exceptions are logged and do not stop the other handlers.
+
+## Debug Commands
+
+Mark any static parameterless method in your game code:
+
+```csharp
+using EditorTools;
+
+public static class Cheats
+{
+    [DebugCommand("Cheats/Add 1000 Gold")]
+    private static void AddGold() => Wallet.Instance.Add(1000);
+}
+```
+
+It appears in the **Commands** dropdown, and slashes create submenus. Commands run only in Play Mode. Exceptions are logged to the Console.
 
 ## Known limitations
 
