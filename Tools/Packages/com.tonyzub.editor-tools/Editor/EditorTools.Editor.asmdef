@@ -1,7 +1,7 @@
 {
   "name": "EditorTools.Editor",
   "rootNamespace": "EditorTools",
-  "references": [],
+  "references": ["EditorTools.Attributes"],
   "includePlatforms": ["Editor"],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

@@ -17,10 +17,11 @@ namespace EditorTools.ClearSaves
         [MainToolbarElement(Id, defaultDockPosition = MainToolbarDockPosition.Right)]
         private static MainToolbarElement Create()
         {
-            var content = new MainToolbarContent("Clear Saves", "Delete PlayerPrefs and run the project's [ClearSavesHandler] methods.");
+            var content = new MainToolbarContent("Clear Saves", "Delete PlayerPrefs and run the project's [ClearSavesHandler] methods. Right-click to open the save folder.");
             return new MainToolbarButton(content, SaveCleaner.ClearWithConfirmation)
             {
-                displayed = EditorToolsPreferences.ClearSaves.Enabled
+                displayed = EditorToolsPreferences.ClearSaves.Enabled,
+                populateContextMenu = menu => menu.AppendAction("Open Save Folder", _ => SaveCleaner.OpenSaveFolder())
             };
         }
     }

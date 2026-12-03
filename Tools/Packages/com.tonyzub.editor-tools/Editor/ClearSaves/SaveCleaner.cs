@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
+using EditorTools.Core;
 using UnityEditor;
 using UnityEngine;
 
@@ -13,37 +15,24 @@ namespace EditorTools.ClearSaves
     {
         public static void ClearWithConfirmation()
         {
-            var handlers = FindHandlers();
+            var handlers = AttributedMethods.FindStaticParameterless<ClearSavesHandlerAttribute>();
             if (!EditorUtility.DisplayDialog("Clear Saves", BuildConfirmationMessage(handlers), "Clear", "Cancel"))
                 return;
 
             PlayerPrefs.DeleteAll();
             PlayerPrefs.Save();
 
-            var failed = handlers.Count(handler => !TryInvoke(handler));
+            var failed = handlers.Count(handler => !AttributedMethods.TryInvoke(handler));
             if (failed == 0)
                 Debug.Log($"[Editor Tools] Saves cleared: PlayerPrefs and {handlers.Count} handler(s).");
             else
                 Debug.LogError($"[Editor Tools] Saves cleared with errors: {failed} of {handlers.Count} handler(s) failed, see exceptions above.");
         }
 
-        internal static bool IsValidHandler(MethodInfo method) =>
-            method.IsStatic && !method.ContainsGenericParameters && method.GetParameters().Length == 0;
-
-        internal static string Describe(MethodInfo method) => $"{method.DeclaringType?.FullName}.{method.Name}";
-
-        private static List<MethodInfo> FindHandlers()
+        public static void OpenSaveFolder()
         {
-            var handlers = new List<MethodInfo>();
-            foreach (var method in TypeCache.GetMethodsWithAttribute<ClearSavesHandlerAttribute>())
-            {
-                if (IsValidHandler(method))
-                    handlers.Add(method);
-                else
-                    Debug.LogError($"[Editor Tools] [ClearSavesHandler] {Describe(method)} is skipped: it must be static and have no parameters.");
-            }
-
-            return handlers;
+            Directory.CreateDirectory(Application.persistentDataPath);
+            EditorUtility.OpenWithDefaultApp(Application.persistentDataPath);
         }
 
         private static string BuildConfirmationMessage(List<MethodInfo> handlers)
@@ -56,22 +45,8 @@ namespace EditorTools.ClearSaves
                 return "Delete all PlayerPrefs of this project?\n\nNo [ClearSavesHandler] methods found." + playModeWarning;
 
             return "Delete all PlayerPrefs of this project and run:\n\n"
-                   + string.Join("\n", handlers.Select(Describe))
+                   + string.Join("\n", handlers.Select(AttributedMethods.Describe))
                    + playModeWarning;
-        }
-
-        private static bool TryInvoke(MethodInfo handler)
-        {
-            try
-            {
-                handler.Invoke(null, null);
-                return true;
-            }
-            catch (TargetInvocationException exception)
-            {
-                Debug.LogException(exception.InnerException ?? exception);
-                return false;
-            }
         }
     }
 }

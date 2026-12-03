@@ -1,6 +1,6 @@
 # Editor Tools
 
-Small quality-of-life tools for the Unity Editor main toolbar. Editor-only: nothing gets into player builds.
+Small quality-of-life tools for the Unity Editor main toolbar. All logic is Editor-only; player builds get only the empty attribute classes from `EditorTools.Attributes`.
 
 | Tool | Where | What it does |
 |---|---|---|
@@ -58,24 +58,27 @@ The button asks for confirmation and then:
 1. Calls `PlayerPrefs.DeleteAll()`.
 2. Calls every static parameterless method marked `[ClearSavesHandler]`.
 
-Hook up your game's save system from any **Editor** script (for example `Assets/Editor/ClearSaves.cs`):
+Hook up your game's save system right in your game code:
 
 ```csharp
-using EditorTools.ClearSaves;
+using EditorTools;
 
-internal static class GameSaveCleaner
+public static class SaveSystem
 {
     [ClearSavesHandler]
-    private static void DeleteSaves() => SaveSystem.DeleteAll();
+    private static void DeleteAll() { /* delete your save files */ }
 }
 ```
+
+The attributes live in the tiny `EditorTools.Attributes` assembly. It is referenced automatically by `Assembly-CSharp`; if your code is in its own asmdef, add `EditorTools.Attributes` to its references. The attributes are `[Conditional("UNITY_EDITOR")]`, so their usages are stripped from player builds.
+
+Right-click **Clear Saves** → **Open Save Folder** opens `Application.persistentDataPath`.
 
 Files in `Application.persistentDataPath` are not deleted automatically. Delete them in your handler if your game stores saves there. Handler exceptions are logged and do not stop the other handlers.
 
 ## Known limitations
 
 - Scene Selector uses a plain nested menu. A searchable popup for very large projects is planned.
-- Clear Saves handlers must live in Editor code, because the attribute is in an Editor-only assembly.
 
 ## Development
 

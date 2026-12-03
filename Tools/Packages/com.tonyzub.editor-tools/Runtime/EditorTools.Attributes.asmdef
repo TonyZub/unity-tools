@@ -1,0 +1,10 @@
+{
+  "name": "EditorTools.Attributes",
+  "rootNamespace": "EditorTools",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": true,
+  "noEngineReferences": true
+}
