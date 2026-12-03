@@ -1,0 +1,25 @@
+# Unity dev project (Tools/)
+/Tools/[Ll]ibrary/
+/Tools/[Tt]emp/
+/Tools/[Oo]bj/
+/Tools/[Ll]ogs/
+/Tools/[Bb]uild/
+/Tools/[Bb]uilds/
+/Tools/UserSettings/
+/Tools/ProfilerCaptures/
+/Tools/MemoryCaptures/
+/Tools/TestResults*.xml
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db

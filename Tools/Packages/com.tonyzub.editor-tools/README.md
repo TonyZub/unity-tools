@@ -1,0 +1,80 @@
+# Editor Tools
+
+Small quality-of-life tools for the Unity Editor main toolbar. Editor-only: nothing gets into player builds.
+
+| Tool | Where | What it does |
+|---|---|---|
+| **Scene Selector** | left side | Shows the active scene; opens any scene under `Assets/`, even if it is not in Build Profiles. |
+| **Time Scale** | middle | Slider + value button for `Time.timeScale` in Play Mode. Click the value to reset to 1×, right-click for presets. |
+| **Clear Saves** | right side | Deletes PlayerPrefs and runs your game's own `[ClearSavesHandler]` methods. |
+
+Requires **Unity 6.3 LTS (6000.3)** or newer. Newer versions are expected to work but are verified only after a smoke test.
+
+> `com.tonyzub.editor-tools` is the package ID. No license has been chosen yet.
+
+## Installation
+
+Package Manager → `+` → **Install package from git URL**:
+
+```text
+https://github.com/TonyZub/unity-tools.git?path=/Tools/Packages/com.tonyzub.editor-tools#v0.1.0
+```
+
+Or add to `Packages/manifest.json`:
+
+```json
+"com.tonyzub.editor-tools": "https://github.com/TonyZub/unity-tools.git?path=/Tools/Packages/com.tonyzub.editor-tools#v0.1.0"
+```
+
+Pin a tag (`#v0.1.0`) or a full commit SHA. Without one you get whatever `main` was at install time, and `packages-lock.json` keeps it there. To update, change the tag and commit the consuming project's lock file.
+
+## Showing and hiding tools
+
+- **Preferences → Editor Tools** has a switch for every tool. A switched-off tool is hidden and stops all its background work.
+- Position and visibility of enabled tools belong to Unity's own toolbar customization. If a tool does not appear after install, right-click the main toolbar and enable it there.
+
+## Time Scale
+
+- Works only in Play Mode (including pause). In Edit Mode it is disabled and never touches `Time.timeScale` or Project Settings.
+- Shows the real `Time.timeScale`. If game code changes it, the toolbar follows within ~0.15 s and does not overwrite it. A value above 5 widens the slider instead of being clamped.
+- 0× stops scaled time only. It is not Editor Pause.
+- When Play Mode ends, the value from before the tool's first change is restored, but only if the current value is still the one the tool wrote. Changes made by game code are left alone.
+- Only `Time.timeScale` is changed. `fixedDeltaTime`, `maximumDeltaTime` and physics settings are never touched.
+
+## Scene Selector
+
+- Lists every scene under `Assets/`, grouped by folder. Package scenes are not listed.
+- The list is cached and rescanned after any project change. **Refresh List** forces a rescan.
+- Opening a scene goes through Unity's standard "save modified scenes?" prompt. Cancel leaves everything as it was.
+- Picking a scene that is already loaded only makes it active, so your multi-scene setup stays intact.
+- Disabled in Play Mode. Refuses to switch while compiling or while Prefab Mode is open.
+
+## Clear Saves
+
+The button asks for confirmation and then:
+
+1. Calls `PlayerPrefs.DeleteAll()`.
+2. Calls every static parameterless method marked `[ClearSavesHandler]`.
+
+Hook up your game's save system from any **Editor** script (for example `Assets/Editor/ClearSaves.cs`):
+
+```csharp
+using EditorTools.ClearSaves;
+
+internal static class GameSaveCleaner
+{
+    [ClearSavesHandler]
+    private static void DeleteSaves() => SaveSystem.DeleteAll();
+}
+```
+
+Files in `Application.persistentDataPath` are not deleted automatically. Delete them in your handler if your game stores saves there. Handler exceptions are logged and do not stop the other handlers.
+
+## Known limitations
+
+- Scene Selector uses a plain nested menu. A searchable popup for very large projects is planned.
+- Clear Saves handlers must live in Editor code, because the attribute is in an Editor-only assembly.
+
+## Development
+
+See the repository root: `AGENTS.md` (spec), `docs/` (decisions and status).

@@ -1,0 +1,60 @@
+# Статус и план работ
+
+Обновлять после каждого этапа. Пункт отмечать `[x]` только после фактической проверки.
+
+## Текущий этап
+
+**Milestone 3 — стабилизация 0.1.0.** Код всех трёх фич MVP написан, теперь нужна ручная проверка в Unity.
+
+## Что где лежит
+
+| Путь | Что |
+|---|---|
+| `AGENTS.md` | Исходное ТЗ (спецификация) |
+| `docs/DECISIONS.md` | Решения владельца, они важнее AGENTS.md |
+| `docs/STATUS.md` | Этот файл: прогресс, проверки, следующие шаги |
+| `Tools/` | Dev-проект Unity 6000.3.10f1 |
+| `Tools/Packages/com.tonyzub.editor-tools/` | Сам пакет (только он уходит пользователям) |
+| `…/Editor/Settings` | Preferences: `FeatureToggle`, `EditorToolsPreferences`, `EditorToolsSettingsProvider` |
+| `…/Editor/TimeScale` | `TimeScaleController` (логика + ownership), `TimeScaleOwnership` (чистая логика), `TimeScaleToolbar` (UI) |
+| `…/Editor/Scenes` | `SceneCatalog` (кэш списка), `SceneOpenService` (безопасное открытие), `SceneSelectorToolbar` (UI) |
+| `…/Editor/ClearSaves` | `ClearSavesHandlerAttribute` (публичный API), `SaveCleaner`, `ClearSavesToolbar` |
+| `…/Tests/Editor` | Edit Mode tests |
+
+## Milestones
+
+- [x] M0: структура пакета, package.json, asmdef, README, CHANGELOG, .gitignore, docs
+- [x] M1: Preferences + Time Scale (код + тесты логики)
+- [x] M2: Scene Selector (код + тесты логики)
+- [x] Clear Saves (код + тесты валидации)
+- [ ] M3: ручной smoke-test, Git URL установка, release 0.1.0
+
+## Проверки
+
+| Проверка | Статус |
+|---|---|
+| Компиляция в Unity 6000.3.10f1 (dev-проект) | см. отчёт последнего коммита |
+| Edit Mode tests (Test Runner в `Tools/`) | не запускались |
+| Ручная smoke-test matrix (AGENTS.md §8.2) | не выполнялась |
+| Player build без кода пакета | не проверялось |
+| Установка по Git URL в чистый проект | не проверялось (нужен push) |
+
+## Ручная проверка (для владельца)
+
+1. Открыть `Tools/` в Unity 6000.3.10f1, Window → General → Test Runner → EditMode → Run All.
+2. Если элементов нет в тулбаре, включить их через ПКМ по тулбару.
+3. Time Scale: в Edit Mode он disabled. Play → двигать slider, кнопка значения → 1×, ПКМ → пресеты. Stop → значение вернулось.
+4. Scenes: создать сцену вне Build Profiles и пару одноимённых сцен в разных папках, открыть из меню. Изменить сцену → выбрать другую → Cancel ничего не меняет.
+5. Clear Saves: `PlayerPrefs.SetInt` из любого скрипта → кнопка → подтверждение → ключ удалён.
+6. Preferences → Editor Tools: выключить/включить каждую фичу.
+
+## Открытые вопросы / риски
+
+- Не проверено вживую, как `MainToolbarSlider` ведёт себя при `MainToolbar.Refresh` соседнего элемента во время drag.
+- Лицензия не выбрана.
+
+## Следующие шаги
+
+1. Ручная проверка (выше) → исправления.
+2. Push владельцем → проверка установки по Git URL в чистый проект.
+3. Release checklist (AGENTS.md §10), тег `v0.1.0` — только с разрешения владельца.
