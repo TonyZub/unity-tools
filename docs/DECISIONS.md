@@ -51,3 +51,12 @@
 - В Edit Mode `Time.timeScale` не пишется никогда: это поле `ProjectSettings/TimeManager.asset`, изменение попало бы в git и в билд.
 - Применение стартового значения проходит через тот же ownership: после Stop значение откатывается, если игра его не меняла.
 - Любое пользовательское изменение (и в Play Mode тоже) обновляет стартовое значение. Изменения от кода игры его не трогают.
+
+## 2026-12-03 — Вторая волна тулзов
+
+Порядок: Debug Commands → Play From Bootstrap → Selection History, плюс «Open Save Folder» у Clear Saves. Все они попадают в 0.1.0, потому что релиза ещё не было.
+
+- **Атрибуты для кода игры** лежат в отдельной runtime-сборке `EditorTools.Attributes` (`Runtime/`), без логики. Это отступление от «никаких runtime assemblies» в AGENTS.md, владелец его согласовал. Причина: игра помечает свои методы прямо в runtime-коде, без Editor-обёрток.
+  Атрибуты помечены `[Conditional("UNITY_EDITOR")]`, поэтому в player build их применения не попадают в метаданные (в билд идут только пустые классы атрибутов).
+- **Find References** не пишем. Рекомендуем бесплатный MIT [Asset Usage Detector](https://github.com/yasirkula/UnityAssetUsageDetector) (OpenUPM `com.yasirkula.assetusagedetector`).
+  Он не видит загрузки по строке (`Resources.Load`, Addressables по ключу), поэтому перед удалением ассетов нужен коммит.

@@ -29,6 +29,14 @@
 - [x] Clear Saves (код + тесты валидации)
 - [ ] M3: ручной smoke-test, Git URL установка, release 0.1.0
 
+### Milestone 4 — вторая волна тулзов (входит в 0.1.0, пока не было релиза)
+
+- [ ] 4.1 Runtime-сборка `EditorTools.Attributes` (только атрибуты) + перенос `[ClearSavesHandler]`; Clear Saves → ПКМ «Open Save Folder»
+- [ ] 4.2 Debug Commands: `[DebugCommand("Path/Name")]` → выпадающий список в тулбаре (Play Mode)
+- [ ] 4.3 Play From Bootstrap: переключатель в тулбаре, старт с первой сцены Build Profiles
+- [ ] 4.4 Selection History: назад/вперёд по выделению (кнопки + shortcuts)
+- Find References — не делаем, используем Asset Usage Detector (см. DECISIONS)
+
 ## Проверки
 
 | Проверка | Статус |
