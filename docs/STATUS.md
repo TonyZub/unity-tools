@@ -44,7 +44,7 @@
 
 1. Открыть `Tools/` в Unity 6000.3.10f1, Window → General → Test Runner → EditMode → Run All.
 2. Если элементов нет в тулбаре, включить их через ПКМ по тулбару.
-3. Time Scale: в Edit Mode он disabled. Play → двигать slider, кнопка значения → 1×, ПКМ → пресеты. Stop → значение вернулось.
+3. Time Scale: в Edit Mode выставить 0.5 → Play → игра стартует с 0.5. В Play двигать slider, кнопка значения → 1×, ПКМ → пресеты. Stop → Project Settings > Time > Time Scale не изменился, `git status` по ProjectSettings чистый.
 4. Scenes: создать сцену вне Build Profiles и пару одноимённых сцен в разных папках, открыть из меню. Изменить сцену → выбрать другую → Cancel ничего не меняет.
 5. Clear Saves: `PlayerPrefs.SetInt` из любого скрипта → кнопка → подтверждение → ключ удалён.
 6. Preferences → Editor Tools: выключить/включить каждую фичу.

@@ -9,7 +9,7 @@ namespace EditorTools.TimeScale
 {
     /// <summary>
     /// Two main toolbar elements: a slider and a button that shows the current value and resets it to 1×.
-    /// Right-click either of them for presets.
+    /// Right-click either of them for presets. In Edit Mode they set the value for the next Play Mode.
     /// </summary>
     [InitializeOnLoad]
     internal static class TimeScaleToolbar
@@ -25,14 +25,14 @@ namespace EditorTools.TimeScale
         {
             EditorApplication.playModeStateChanged += _ => RefreshAll();
             EditorToolsPreferences.TimeScale.Changed += RefreshAll;
-            TimeScaleController.ExternalChange += RefreshAll;
+            TimeScaleController.ValueChanged += RefreshAll;
         }
 
         [MainToolbarElement(SliderId, defaultDockPosition = MainToolbarDockPosition.Middle)]
         private static MainToolbarElement CreateSlider()
         {
             var value = TimeScaleController.Value;
-            var content = new MainToolbarContent("Time", "Time.timeScale (Play Mode only)");
+            var content = new MainToolbarContent("Time", EditorApplication.isPlaying ? "Time.timeScale" : "Time.timeScale to apply when Play Mode starts");
             // A value above the default range, set by game code, widens the slider instead of being clamped.
             var slider = new MainToolbarSlider(content, value, SliderMin, Mathf.Max(SliderMax, value), OnSliderMoved);
             return Configure(slider);
@@ -47,7 +47,6 @@ namespace EditorTools.TimeScale
 
         private static MainToolbarElement Configure(MainToolbarElement element)
         {
-            element.enabled = TimeScaleController.CanEdit;
             element.displayed = EditorToolsPreferences.TimeScale.Enabled;
             element.populateContextMenu = AddPresets;
             return element;
@@ -69,11 +68,8 @@ namespace EditorTools.TimeScale
         private static void AddPresets(DropdownMenu menu)
         {
             foreach (var preset in Presets)
-                menu.AppendAction(Format(preset), _ => Apply(preset), _ => PresetStatus());
+                menu.AppendAction(Format(preset), _ => Apply(preset));
         }
-
-        private static DropdownMenuAction.Status PresetStatus() =>
-            TimeScaleController.CanEdit ? DropdownMenuAction.Status.Normal : DropdownMenuAction.Status.Disabled;
 
         private static string Format(float value) => value.ToString("0.##", CultureInfo.InvariantCulture) + "×";
 

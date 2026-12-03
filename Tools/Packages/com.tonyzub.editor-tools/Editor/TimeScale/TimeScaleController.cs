@@ -5,10 +5,11 @@ using UnityEditor;
 namespace EditorTools.TimeScale
 {
     /// <summary>
-    /// Writes <see cref="UnityEngine.Time.timeScale"/> on user request during Play Mode.
-    /// The engine value is the source of truth: the tool never re-applies its value over game code,
+    /// The user's chosen value is kept as a "start value" until Unity closes and applied whenever Play Mode starts.
+    /// In Edit Mode only the start value changes: there Time.timeScale is a project setting (TimeManager.asset) that would end up in git and builds.
+    /// In Play Mode the engine value is the source of truth: the tool never re-applies its value over game code,
     /// and on leaving Play Mode it restores the original value only if nobody changed it since.
-    /// Ownership lives in SessionState so it survives script recompilation during Play Mode.
+    /// All state lives in SessionState so it survives script recompilation.
     /// </summary>
     [InitializeOnLoad]
     internal static class TimeScaleController
@@ -18,6 +19,7 @@ namespace EditorTools.TimeScale
         private const float MaxEngineValue = 100f;
         private const double PollIntervalSeconds = 0.15;
 
+        private const string StartValueKey = "com.tonyzub.editor-tools.TimeScale.StartValue";
         private const string OwnedKey = "com.tonyzub.editor-tools.TimeScale.Owned";
         private const string OriginalValueKey = "com.tonyzub.editor-tools.TimeScale.OriginalValue";
         private const string LastWrittenValueKey = "com.tonyzub.editor-tools.TimeScale.LastWrittenValue";
@@ -27,45 +29,57 @@ namespace EditorTools.TimeScale
 
         static TimeScaleController()
         {
-            _lastSeenValue = Value;
+            _lastSeenValue = UnityEngine.Time.timeScale;
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
             EditorApplication.update += PollExternalChanges;
             EditorToolsPreferences.TimeScale.Changed += OnFeatureToggled;
         }
 
-        public static event Action ExternalChange;
+        /// <summary>Raised when the value changes by anything other than <see cref="Set"/>.</summary>
+        public static event Action ValueChanged;
 
-        public static float Value => UnityEngine.Time.timeScale;
+        public static float Value =>
+            !EditorApplication.isPlaying && IsValidValue(StartValue) ? StartValue : UnityEngine.Time.timeScale;
 
-        public static bool CanEdit => EditorApplication.isPlaying && EditorToolsPreferences.TimeScale.Enabled;
+        private static bool IsEnabled => EditorToolsPreferences.TimeScale.Enabled;
+
+        // NaN when the user has not picked a value in this editor session.
+        private static float StartValue => SessionState.GetFloat(StartValueKey, float.NaN);
 
         public static void Set(float value)
         {
-            if (!CanEdit || !IsValidValue(value))
+            if (!IsEnabled || !IsValidValue(value))
                 return;
 
+            SessionState.SetFloat(StartValueKey, value);
+            if (EditorApplication.isPlaying)
+                Write(value);
+        }
+
+        // Written as range checks so that NaN fails too.
+        internal static bool IsValidValue(float value) => value >= 0f && value <= MaxEngineValue;
+
+        private static void Write(float value)
+        {
             var ownership = LoadOwnership();
-            ownership.RecordWrite(Value, value);
+            ownership.RecordWrite(UnityEngine.Time.timeScale, value);
             SaveOwnership(ownership);
 
             UnityEngine.Time.timeScale = value;
             _lastSeenValue = value;
         }
 
-        // Written as range checks so that NaN fails too.
-        internal static bool IsValidValue(float value) => value >= 0f && value <= MaxEngineValue;
-
         private static void PollExternalChanges()
         {
-            if (!CanEdit || EditorApplication.timeSinceStartup < _nextPollTime)
+            if (!IsEnabled || !EditorApplication.isPlaying || EditorApplication.timeSinceStartup < _nextPollTime)
                 return;
 
             _nextPollTime = EditorApplication.timeSinceStartup + PollIntervalSeconds;
-            if (Value == _lastSeenValue)
+            if (UnityEngine.Time.timeScale == _lastSeenValue)
                 return;
 
-            _lastSeenValue = Value;
-            ExternalChange?.Invoke();
+            _lastSeenValue = UnityEngine.Time.timeScale;
+            ValueChanged?.Invoke();
         }
 
         private static void OnPlayModeStateChanged(PlayModeStateChange state)
@@ -75,7 +89,12 @@ namespace EditorTools.TimeScale
                 case PlayModeStateChange.EnteredPlayMode:
                     // Leftovers of an interrupted session must never be restored into a new one.
                     ClearOwnership();
-                    _lastSeenValue = Value;
+                    _lastSeenValue = UnityEngine.Time.timeScale;
+                    if (IsEnabled && IsValidValue(StartValue))
+                    {
+                        Write(StartValue);
+                        ValueChanged?.Invoke();
+                    }
                     break;
                 case PlayModeStateChange.ExitingPlayMode:
                     ReleaseOwnership();
@@ -92,7 +111,7 @@ namespace EditorTools.TimeScale
         private static void ReleaseOwnership()
         {
             var ownership = LoadOwnership();
-            if (ownership.ShouldRestore(Value))
+            if (ownership.ShouldRestore(UnityEngine.Time.timeScale))
             {
                 UnityEngine.Time.timeScale = ownership.OriginalValue;
                 _lastSeenValue = ownership.OriginalValue;

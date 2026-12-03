@@ -5,7 +5,7 @@ Small quality-of-life tools for the Unity Editor main toolbar. Editor-only: noth
 | Tool | Where | What it does |
 |---|---|---|
 | **Scene Selector** | left side | Shows the active scene; opens any scene under `Assets/`, even if it is not in Build Profiles. |
-| **Time Scale** | middle | Slider + value button for `Time.timeScale` in Play Mode. Click the value to reset to 1×, right-click for presets. |
+| **Time Scale** | middle | Slider + value button for `Time.timeScale`. In Edit Mode it sets the speed the next Play Mode starts with. Click the value to reset to 1×, right-click for presets. |
 | **Clear Saves** | right side | Deletes PlayerPrefs and runs your game's own `[ClearSavesHandler]` methods. |
 
 Requires **Unity 6.3 LTS (6000.3)** or newer. Newer versions are expected to work but are verified only after a smoke test.
@@ -35,7 +35,9 @@ Pin a tag (`#v0.1.0`) or a full commit SHA. Without one you get whatever `main` 
 
 ## Time Scale
 
-- Works only in Play Mode (including pause). In Edit Mode it is disabled and never touches `Time.timeScale` or Project Settings.
+- Always available. The value you pick is remembered until Unity closes and is applied every time Play Mode starts.
+- In Edit Mode only that start value changes. `Time.timeScale` there is a project setting (`TimeManager.asset`), so the tool never writes it outside Play Mode and nothing ends up in git or builds.
+- If you have not picked a value in this editor session, Play Mode starts with the project's own time scale.
 - Shows the real `Time.timeScale`. If game code changes it, the toolbar follows within ~0.15 s and does not overwrite it. A value above 5 widens the slider instead of being clamped.
 - 0× stops scaled time only. It is not Editor Pause.
 - When Play Mode ends, the value from before the tool's first change is restored, but only if the current value is still the one the tool wrote. Changes made by game code are left alone.
