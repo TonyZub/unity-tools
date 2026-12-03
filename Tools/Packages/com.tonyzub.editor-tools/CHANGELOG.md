@@ -12,5 +12,5 @@ All notable changes to this package are documented here. Versions follow [SemVer
 - Debug Commands dropdown for `[DebugCommand("Path")]` methods (Play Mode).
 - Play From Bootstrap toggle: Play starts from the first Build Profiles scene.
 - Selection History: back/forward through selections (toolbar + Alt+Left/Right).
-- Clear Saves: "Open Save Folder" in the context menu.
+- Clear Saves: "Open Save Folder" in the context menu and public `SaveCleaner.Clear()` for code without the dialog.
 - `EditorTools.Attributes` assembly with `[ClearSavesHandler]` and `[DebugCommand]` usable from game code.

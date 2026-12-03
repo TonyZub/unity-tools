@@ -114,6 +114,12 @@ public static class SaveSystem
 }
 ```
 
+**From code** (editor scripts, tests, automation), clear without the dialog:
+
+```csharp
+bool ok = EditorTools.ClearSaves.SaveCleaner.Clear(); // false if a handler threw (exceptions are logged)
+```
+
 Files in `persistentDataPath` are **not** deleted automatically. Your handler decides what is a save. If one handler throws, the error is logged and the other handlers still run.
 
 ### Debug Commands

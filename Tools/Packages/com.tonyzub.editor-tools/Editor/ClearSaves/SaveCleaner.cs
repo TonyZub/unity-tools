@@ -9,16 +9,31 @@ using UnityEngine;
 namespace EditorTools.ClearSaves
 {
     /// <summary>
-    /// Deletes PlayerPrefs and runs every <see cref="ClearSavesHandlerAttribute"/> method, after user confirmation.
+    /// Deletes PlayerPrefs and runs every <see cref="ClearSavesHandlerAttribute"/> method.
     /// </summary>
-    internal static class SaveCleaner
+    public static class SaveCleaner
     {
-        public static void ClearWithConfirmation()
+        /// <summary>
+        /// Clears saves without asking, for scripts, tests and automation. The toolbar button asks first.
+        /// </summary>
+        /// <returns>False if any handler threw; the exceptions are logged.</returns>
+        public static bool Clear() => Clear(AttributedMethods.FindStaticParameterless<ClearSavesHandlerAttribute>());
+
+        internal static void ClearWithConfirmation()
         {
             var handlers = AttributedMethods.FindStaticParameterless<ClearSavesHandlerAttribute>();
-            if (!EditorUtility.DisplayDialog("Clear Saves", BuildConfirmationMessage(handlers), "Clear", "Cancel"))
-                return;
+            if (EditorUtility.DisplayDialog("Clear Saves", BuildConfirmationMessage(handlers), "Clear", "Cancel"))
+                Clear(handlers);
+        }
 
+        internal static void OpenSaveFolder()
+        {
+            Directory.CreateDirectory(Application.persistentDataPath);
+            EditorUtility.OpenWithDefaultApp(Application.persistentDataPath);
+        }
+
+        private static bool Clear(List<MethodInfo> handlers)
+        {
             PlayerPrefs.DeleteAll();
             PlayerPrefs.Save();
 
@@ -27,12 +42,7 @@ namespace EditorTools.ClearSaves
                 Debug.Log($"[Editor Tools] Saves cleared: PlayerPrefs and {handlers.Count} handler(s).");
             else
                 Debug.LogError($"[Editor Tools] Saves cleared with errors: {failed} of {handlers.Count} handler(s) failed, see exceptions above.");
-        }
-
-        public static void OpenSaveFolder()
-        {
-            Directory.CreateDirectory(Application.persistentDataPath);
-            EditorUtility.OpenWithDefaultApp(Application.persistentDataPath);
+            return failed == 0;
         }
 
         private static string BuildConfirmationMessage(List<MethodInfo> handlers)
