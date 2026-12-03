@@ -22,7 +22,7 @@ Quality-of-life tools that live in the Unity Editor **main toolbar**. Install th
 3. Paste:
 
    ```text
-   https://github.com/TonyZub/unity-tools.git?path=/Tools/Packages/com.tonyzub.editor-tools#main
+   https://github.com/TonyZub/unity-tools.git?path=/Tools/Packages/com.tonyzub.editor-tools#v0.1.0
    ```
 
 4. If the tools are not visible, **right-click the main toolbar** and enable the **Editor Tools** elements you want.
@@ -32,12 +32,12 @@ Alternatively, add a line to your project's `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.tonyzub.editor-tools": "https://github.com/TonyZub/unity-tools.git?path=/Tools/Packages/com.tonyzub.editor-tools#main"
+    "com.tonyzub.editor-tools": "https://github.com/TonyZub/unity-tools.git?path=/Tools/Packages/com.tonyzub.editor-tools#v0.1.0"
   }
 }
 ```
 
-> **Pin a version for real projects.** Replace `#main` with a release tag (for example `#v0.1.0`, once it is published) or a full commit SHA. Unity records the installed revision in `packages-lock.json`, so pushes to `main` never update your project silently. To update, change the tag and commit the lock file.
+> **Versions.** `#v0.1.0` pins a release; see [Releases](https://github.com/TonyZub/unity-tools/releases) and the [CHANGELOG](Tools/Packages/com.tonyzub.editor-tools/CHANGELOG.md) for newer ones. Use `#main` only if you want the latest unreleased changes. Unity records the installed revision in `packages-lock.json`, so nothing updates silently. To update, change the tag in `manifest.json` and commit the lock file.
 
 ### Removing
 
