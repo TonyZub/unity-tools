@@ -5,6 +5,7 @@ Small quality-of-life tools for the Unity Editor main toolbar. All logic is Edit
 | Tool | Where | What it does |
 |---|---|---|
 | **Scene Selector** | left side | Shows the active scene; opens any scene under `Assets/`, even if it is not in Build Profiles. |
+| **Selection History** | left side | ← / → buttons and Alt+Left / Alt+Right: back and forward through what you selected, like in a browser. |
 | **Time Scale** | middle | Slider + value button for `Time.timeScale`. In Edit Mode it sets the speed the next Play Mode starts with. Click the value to reset to 1×, right-click for presets. |
 | **Clear Saves** | right side | Deletes PlayerPrefs and runs your game's own `[ClearSavesHandler]` methods. |
 | **Debug Commands** | right side | Dropdown with your game's `[DebugCommand("Cheats/Add Gold")]` methods, runs them in Play Mode. |
@@ -100,6 +101,12 @@ It appears in the **Commands** dropdown, and slashes create submenus. Commands r
 - The switch is remembered per project and per user, and is off by default.
 - It uses the public `EditorSceneManager.playModeStartScene`. If another tool had set a start scene, it is restored when you switch Bootstrap off.
 - Disabled while there are no scenes in Build Profiles, and during Play Mode.
+
+## Selection History
+
+- Remembers the last 50 selections in the Hierarchy, Project window and other views. Empty selections are not recorded.
+- **←** / **→** in the toolbar, or **Alt+Left** / **Alt+Right**. Rebind them in Edit → Shortcuts → Editor Tools.
+- Destroyed objects are skipped. The history is cleared by a script reload.
 
 ## Known limitations
 

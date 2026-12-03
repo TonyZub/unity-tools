@@ -18,7 +18,13 @@
 | `…/Editor/Settings` | Preferences: `FeatureToggle`, `EditorToolsPreferences`, `EditorToolsSettingsProvider` |
 | `…/Editor/TimeScale` | `TimeScaleController` (логика + ownership), `TimeScaleOwnership` (чистая логика), `TimeScaleToolbar` (UI) |
 | `…/Editor/Scenes` | `SceneCatalog` (кэш списка), `SceneOpenService` (безопасное открытие), `SceneSelectorToolbar` (UI) |
-| `…/Editor/ClearSaves` | `ClearSavesHandlerAttribute` (публичный API), `SaveCleaner`, `ClearSavesToolbar` |
+| `…/Runtime` | `EditorTools.Attributes`: `[ClearSavesHandler]`, `[DebugCommand]`. Только атрибуты, их применения вырезаются из билда |
+| `…/Editor/Core` | `AttributedMethods`: поиск/валидация/вызов static-методов с атрибутами пакета |
+| `…/Editor/ClearSaves` | `SaveCleaner`, `ClearSavesToolbar` |
+| `…/Editor/DebugCommands` | `DebugCommandsToolbar` |
+| `…/Editor/PlayFromBootstrap` | `BootstrapPlayMode` (логика playModeStartScene), `PlayFromBootstrapToolbar` |
+| `…/Editor/SelectionHistory` | `NavigationHistory` (чистая логика), `SelectionHistoryToolbar` (UI + shortcuts) |
+| `Tools/Assets/DevSamples` | Примеры `[DebugCommand]`/`[ClearSavesHandler]` для ручной проверки (не в пакете) |
 | `…/Tests/Editor` | Edit Mode tests |
 
 ## Milestones
@@ -34,7 +40,7 @@
 - [x] 4.1 Runtime-сборка `EditorTools.Attributes` (только атрибуты) + перенос `[ClearSavesHandler]`; Clear Saves → ПКМ «Open Save Folder»
 - [x] 4.2 Debug Commands: `[DebugCommand("Path/Name")]` → выпадающий список в тулбаре (Play Mode)
 - [x] 4.3 Play From Bootstrap: переключатель в тулбаре, старт с первой сцены Build Profiles
-- [ ] 4.4 Selection History: назад/вперёд по выделению (кнопки + shortcuts)
+- [x] 4.4 Selection History: назад/вперёд по выделению (кнопки + shortcuts)
 - Find References — не делаем, используем Asset Usage Detector (см. DECISIONS)
 
 ## Проверки
@@ -56,6 +62,10 @@
 4. Scenes: создать сцену вне Build Profiles и пару одноимённых сцен в разных папках, открыть из меню. Изменить сцену → выбрать другую → Cancel ничего не меняет.
 5. Clear Saves: `PlayerPrefs.SetInt` из любого скрипта → кнопка → подтверждение → ключ удалён.
 6. Preferences → Editor Tools: выключить/включить каждую фичу.
+7. Debug Commands: в Play Mode → Commands → Coins/Add 100 (лог), Throw Exception (исключение в Console, редактор жив). В Edit Mode dropdown disabled.
+8. Bootstrap: добавить 2 сцены в Build Profiles, открыть вторую, включить Bootstrap → Play стартует с первой → Stop возвращает вторую. Выключить → Play с текущей.
+9. Selection History: выделить A, B, C → ← ← → / Alt+Left/Right; удалить B → он пропускается.
+10. Clear Saves → ПКМ → Open Save Folder открывает Explorer.
 
 ## Открытые вопросы / риски
 
