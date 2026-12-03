@@ -8,6 +8,7 @@ Small quality-of-life tools for the Unity Editor main toolbar. All logic is Edit
 | **Time Scale** | middle | Slider + value button for `Time.timeScale`. In Edit Mode it sets the speed the next Play Mode starts with. Click the value to reset to 1×, right-click for presets. |
 | **Clear Saves** | right side | Deletes PlayerPrefs and runs your game's own `[ClearSavesHandler]` methods. |
 | **Debug Commands** | right side | Dropdown with your game's `[DebugCommand("Cheats/Add Gold")]` methods, runs them in Play Mode. |
+| **Play From Bootstrap** | middle | Toggle: Play starts from the first scene in Build Profiles, then Unity returns to the scenes you were editing. |
 
 Requires **Unity 6.3 LTS (6000.3)** or newer. Newer versions are expected to work but are verified only after a smoke test.
 
@@ -92,6 +93,13 @@ public static class Cheats
 ```
 
 It appears in the **Commands** dropdown, and slashes create submenus. Commands run only in Play Mode. Exceptions are logged to the Console.
+
+## Play From Bootstrap
+
+- When **Bootstrap** is on, Play Mode starts from the first enabled scene in Build Profiles. After Stop, Unity returns to the scenes you were editing, unsaved changes included.
+- The switch is remembered per project and per user, and is off by default.
+- It uses the public `EditorSceneManager.playModeStartScene`. If another tool had set a start scene, it is restored when you switch Bootstrap off.
+- Disabled while there are no scenes in Build Profiles, and during Play Mode.
 
 ## Known limitations
 

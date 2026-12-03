@@ -33,7 +33,7 @@
 
 - [x] 4.1 Runtime-сборка `EditorTools.Attributes` (только атрибуты) + перенос `[ClearSavesHandler]`; Clear Saves → ПКМ «Open Save Folder»
 - [x] 4.2 Debug Commands: `[DebugCommand("Path/Name")]` → выпадающий список в тулбаре (Play Mode)
-- [ ] 4.3 Play From Bootstrap: переключатель в тулбаре, старт с первой сцены Build Profiles
+- [x] 4.3 Play From Bootstrap: переключатель в тулбаре, старт с первой сцены Build Profiles
 - [ ] 4.4 Selection History: назад/вперёд по выделению (кнопки + shortcuts)
 - Find References — не делаем, используем Asset Usage Detector (см. DECISIONS)
 
