@@ -3,6 +3,7 @@
   "rootNamespace": "EditorTools.Tests",
   "references": [
     "EditorTools.Editor",
+    "EditorTools.Attributes",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],
